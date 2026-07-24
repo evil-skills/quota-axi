@@ -7627,7 +7627,7 @@ var require_node_gyp_build = __commonJS({
         "node=" + process.versions.node,
         process.versions.electron ? "electron=" + process.versions.electron : "",
         typeof __webpack_require__ === "function" ? "webpack=true" : ""
-        // eslint-disable-line
+         
       ].filter(Boolean).join(" ");
       let errMessage = "No native build was found for " + target2 + "\n    attempted loading from: " + dir + " and package: " + platformPackage + "\n";
       if (packageNameError) {

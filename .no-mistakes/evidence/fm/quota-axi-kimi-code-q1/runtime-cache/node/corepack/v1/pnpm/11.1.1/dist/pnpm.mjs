@@ -8587,7 +8587,7 @@ var init_js_yaml = __esm({
         decimal: function(obj) {
           return obj.toString(10);
         },
-        /* eslint-disable max-len */
+         
         hexadecimal: function(obj) {
           return obj >= 0 ? "0x" + obj.toString(16).toUpperCase() : "-0x" + obj.toString(16).toUpperCase().slice(1);
         }
@@ -15806,7 +15806,7 @@ var require_node_gyp_build = __commonJS({
         "node=" + process.versions.node,
         process.versions.electron ? "electron=" + process.versions.electron : "",
         typeof __webpack_require__ === "function" ? "webpack=true" : ""
-        // eslint-disable-line
+         
       ].filter(Boolean).join(" ");
       let errMessage = "No native build was found for " + target2 + "\n    attempted loading from: " + dir + " and package: " + platformPackage + "\n";
       if (packageNameError) {
@@ -35809,11 +35809,11 @@ function assembleStyles() {
         }
         const integer = Number.parseInt(colorString, 16);
         return [
-          /* eslint-disable no-bitwise */
+           
           integer >> 16 & 255,
           integer >> 8 & 255,
           integer & 255
-          /* eslint-enable no-bitwise */
+           
         ];
       },
       enumerable: false
@@ -61936,7 +61936,7 @@ var require_int = __commonJS({
         decimal: function(obj) {
           return obj.toString(10);
         },
-        /* eslint-disable max-len */
+         
         hexadecimal: function(obj) {
           return obj >= 0 ? "0x" + obj.toString(16).toUpperCase() : "-0x" + obj.toString(16).toUpperCase().slice(1);
         }
@@ -128959,7 +128959,7 @@ var init_dist5 = __esm({
           }
           ```
           */
-      // eslint-disable-next-line @typescript-eslint/promise-function-async
+       
       onError() {
         return new Promise((_resolve, reject3) => {
           const handleError = (error) => {
@@ -137698,7 +137698,7 @@ var require_Document = __commonJS({
       createAlias(node, name) {
         if (!node.anchor) {
           const prev = anchors.anchorNames(this);
-          node.anchor = // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
+          node.anchor =  
           !name || prev.has(name) ? anchors.findNewAnchor(name || "a", prev) : name;
         }
         return new Alias.Alias(node.anchor);
@@ -137721,7 +137721,7 @@ var require_Document = __commonJS({
         const { aliasDuplicateObjects, anchorPrefix, flow, keepUndefined, onTagObj, tag } = options ?? {};
         const { onAnchor, setAnchors, sourceObjects } = anchors.createNodeAnchors(
           this,
-          // eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing
+           
           anchorPrefix || "a"
         );
         const ctx = {
@@ -146728,7 +146728,7 @@ function analyzeGraph(graph) {
   const cycleNodes = /* @__PURE__ */ new Set();
   const cycles = new RotatedArraySet();
   const dependencies = /* @__PURE__ */ new Set();
-  const allExitPaths = new Array();
+  const allExitPaths = [];
   const recordCycleEntrypoint = (path210) => {
     if (path210.length === 0)
       return;
@@ -151122,7 +151122,7 @@ async function removeDirectDependency(dependency, opts2) {
   const results = await Promise.all([
     removeBinsOfDependency(dependencyDir, opts2),
     !opts2.dryRun && removeBin(dependencyDir)
-    // eslint-disable-line @typescript-eslint/no-explicit-any
+     
   ]);
   await removeIfEmpty(opts2.binsDir);
   const uninstalledPkg = results[0];
@@ -153993,7 +153993,7 @@ var require_lib24 = __commonJS({
             if (isFlag) {
               result2[argName] = type4(true, argName, result2[argName]);
             } else if (argStr === void 0) {
-              if (argv2.length < i2 + 2 || argv2[i2 + 1].length > 1 && argv2[i2 + 1][0] === "-" && !(argv2[i2 + 1].match(/^-?\d*(\.(?=\d))?\d*$/) && (type4 === Number || // eslint-disable-next-line no-undef
+              if (argv2.length < i2 + 2 || argv2[i2 + 1].length > 1 && argv2[i2 + 1][0] === "-" && !(argv2[i2 + 1].match(/^-?\d*(\.(?=\d))?\d*$/) && (type4 === Number ||  
               typeof BigInt !== "undefined" && type4 === BigInt))) {
                 const extended = originalArgName === argName ? "" : ` (alias for ${argName})`;
                 throw new ArgError(
@@ -196566,7 +196566,7 @@ async function complete(ctx, input) {
     } else if (input.lastOption) {
       const optionCompletions = getOptionCompletions(
         optionTypes,
-        // eslint-disable-line
+         
         {
           ...ctx.universalShorthands,
           ...input.cmd ? ctx.shorthandsByCommandName[input.cmd] : {}
@@ -196602,7 +196602,7 @@ async function complete(ctx, input) {
   return [
     ...completions,
     ...optionTypesToCompletions(optionTypes)
-    // eslint-disable-line
+     
   ];
 }
 var init_complete2 = __esm({
@@ -203131,7 +203131,7 @@ var init_utils2 = __esm({
       sortBySemverChange,
       NAME_COMPARATOR,
       (o1, o2) => o1.current && o2.current ? o1.current.localeCompare(o2.current) : 0
-      // eslint-disable-line @typescript-eslint/explicit-module-boundary-types
+       
     ];
   }
 });
@@ -205558,7 +205558,7 @@ var require_get_intrinsic = __commonJS({
       "%encodeURIComponent%": encodeURIComponent,
       "%Error%": $Error,
       "%eval%": eval,
-      // eslint-disable-line no-eval
+       
       "%EvalError%": $EvalError,
       "%Float16Array%": typeof Float16Array === "undefined" ? undefined2 : Float16Array,
       "%Float32Array%": typeof Float32Array === "undefined" ? undefined2 : Float32Array,
@@ -207874,7 +207874,7 @@ var require_side_channel_list = __commonJS({
       } else {
         objects.next = /** @type {import('./list.d.ts').ListNode<typeof value, typeof key>} */
         {
-          // eslint-disable-line no-param-reassign, no-extra-parens
+           
           key,
           next: objects.next,
           value
@@ -239218,7 +239218,7 @@ var require_dev_engines = __commonJS({
         if (validRange3(wanted.version)) {
           if (!satisfies3(current.version, wanted.version, opts2.semver)) {
             return new Error(
-              // eslint-disable-next-line max-len
+               
               `Invalid semver version "${wanted.version}" does not match "${current.version}" for "${engine}"`
             );
           }
@@ -247145,7 +247145,7 @@ var require_metadata = __commonJS({
           return false;
         }
         return (
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+           
           this.signed.equals(other.signed) && util_1.default.isDeepStrictEqual(this.signatures, other.signatures) && util_1.default.isDeepStrictEqual(this.unrecognizedFields, other.unrecognizedFields)
         );
       }
@@ -248442,7 +248442,7 @@ var require_error11 = __commonJS({
     var BaseError = class extends Error {
       code;
       cause;
-      /* eslint-disable-line @typescript-eslint/no-explicit-any */
+       
       constructor({ code, message, cause }) {
         super(message);
         this.code = code;
@@ -249916,7 +249916,7 @@ var require_provenance = __commonJS({
             runDetails: {
               builder: { id: `${GITHUB_BUILDER_ID_PREFIX}/${env3.RUNNER_ENVIRONMENT}` },
               metadata: {
-                /* eslint-disable-next-line max-len */
+                 
                 invocationId: `${env3.GITHUB_SERVER_URL}/${env3.GITHUB_REPOSITORY}/actions/runs/${env3.GITHUB_RUN_ID}/attempts/${env3.GITHUB_RUN_ATTEMPT}`
               }
             }
@@ -250239,7 +250239,7 @@ Remove the 'private' field from the package.json to publish it.`),
       if (ciInfo2.GITHUB_ACTIONS) {
         if (!process.env.ACTIONS_ID_TOKEN_REQUEST_URL) {
           throw Object.assign(
-            /* eslint-disable-next-line max-len */
+             
             new Error('Provenance generation in GitHub Actions requires "write" access to the "id-token" permission'),
             { code: "EUSAGE" }
           );
@@ -250247,7 +250247,7 @@ Remove the 'private' field from the package.json to publish it.`),
       } else if (ciInfo2.GITLAB) {
         if (!process.env.SIGSTORE_ID_TOKEN) {
           throw Object.assign(
-            /* eslint-disable-next-line max-len */
+             
             new Error('Provenance generation in GitLab CI requires "SIGSTORE_ID_TOKEN" with "sigstore" audience to be present in "id_tokens". For more info see:\nhttps://docs.gitlab.com/ee/ci/secrets/id_token_authentication.html'),
             { code: "EUSAGE" }
           );
@@ -250271,7 +250271,7 @@ Remove the 'private' field from the package.json to publish it.`),
       }
       if (!visibility.public && opts2.provenance === true && opts2.access !== "public") {
         throw Object.assign(
-          /* eslint-disable-next-line max-len */
+           
           new Error("Can't generate provenance for new or private package, you must set `access` to public."),
           { code: "EUSAGE" }
         );
@@ -265176,7 +265176,7 @@ function mergeOutputs(outputs) {
         blockNo: currentBlockNo,
         fixed: false,
         msg: typeof msg === "string" ? msg : msg.msg,
-        // eslint-disable-line
+         
         prevFixedBlockNo: currentFixedBlockNo
       };
     }));
@@ -266182,11 +266182,11 @@ function assembleStyles2() {
         }
         const integer = Number.parseInt(colorString, 16);
         return [
-          /* eslint-disable no-bitwise */
+           
           integer >> 16 & 255,
           integer >> 8 & 255,
           integer & 255
-          /* eslint-enable no-bitwise */
+           
         ];
       },
       enumerable: false
@@ -270261,19 +270261,19 @@ function getErrorInfo(logObj, config) {
     switch (err.code) {
       case "ERR_PNPM_UNEXPECTED_STORE":
         return reportUnexpectedStore(err, logObj);
-      // eslint-disable-line @typescript-eslint/no-explicit-any
+       
       case "ERR_PNPM_UNEXPECTED_VIRTUAL_STORE":
         return reportUnexpectedVirtualStoreDir(err, logObj);
-      // eslint-disable-line @typescript-eslint/no-explicit-any
+       
       case "ERR_PNPM_STORE_BREAKING_CHANGE":
         return reportStoreBreakingChange(logObj);
-      // eslint-disable-line @typescript-eslint/no-explicit-any
+       
       case "ERR_PNPM_MODULES_BREAKING_CHANGE":
         return reportModulesBreakingChange(logObj);
-      // eslint-disable-line @typescript-eslint/no-explicit-any
+       
       case "ERR_PNPM_MODIFIED_DEPENDENCY":
         return reportModifiedDependency(logObj);
-      // eslint-disable-line @typescript-eslint/no-explicit-any
+       
       case "ERR_PNPM_LOCKFILE_BREAKING_CHANGE":
         return reportLockfileBreakingChange(err, logObj);
       case "ERR_PNPM_RECURSIVE_RUN_NO_SCRIPT":
@@ -270285,28 +270285,28 @@ function getErrorInfo(logObj, config) {
         return formatNoMatchingVersion(err, logObj);
       case "ERR_PNPM_RECURSIVE_FAIL":
         return formatRecursiveCommandSummary(logObj);
-      // eslint-disable-line @typescript-eslint/no-explicit-any
+       
       case "ERR_PNPM_BAD_TARBALL_SIZE":
         return reportBadTarballSize(err, logObj);
       case "ELIFECYCLE":
         return reportLifecycleError(logObj);
-      // eslint-disable-line @typescript-eslint/no-explicit-any
+       
       case "ERR_PNPM_UNSUPPORTED_ENGINE":
         return reportEngineError(logObj);
-      // eslint-disable-line @typescript-eslint/no-explicit-any
+       
       case "ERR_PNPM_PEER_DEP_ISSUES":
         return reportPeerDependencyIssuesError(err, logObj);
-      // eslint-disable-line @typescript-eslint/no-explicit-any
+       
       case "ERR_PNPM_DEDUPE_CHECK_ISSUES":
         return reportDedupeCheckIssuesError(err, logObj);
-      // eslint-disable-line @typescript-eslint/no-explicit-any
+       
       case "ERR_PNPM_SPEC_NOT_SUPPORTED_BY_ANY_RESOLVER":
         return reportSpecNotSupportedByAnyResolverError(err, logObj);
-      // eslint-disable-line @typescript-eslint/no-explicit-any
+       
       case "ERR_PNPM_FETCH_401":
       case "ERR_PNPM_FETCH_403":
         return reportAuthError(err, logObj, config);
-      // eslint-disable-line @typescript-eslint/no-explicit-any
+       
       default: {
         if (!err.code?.startsWith?.("ERR_PNPM_")) {
           return formatGenericError(err.message ?? logObj.message, err.stack);
@@ -271147,7 +271147,7 @@ function getPkgsDiff(log$, opts2) {
   const packageManifest$ = Rx17.merge(log$.packageManifest.pipe(filterPrefix), log$.summary.pipe(filterPrefix, (0, import_operators18.mapTo)({}))).pipe(
     (0, import_operators18.take)(2),
     (0, import_operators18.reduce)(mergeRight_default, {})
-    // eslint-disable-line @typescript-eslint/no-explicit-any
+     
   );
   return Rx17.combineLatest(pkgsDiff$, packageManifest$).pipe((0, import_operators18.map)(([pkgsDiff, packageManifests]) => {
     if (packageManifests["initial"] == null || packageManifests["updated"] == null)
@@ -271578,11 +271578,11 @@ function toOutput$(opts2) {
           updateCheckPushStream.next(log3);
           break;
         case "pnpm":
-        // eslint-disable-line
+         
         case "pnpm:global":
-        // eslint-disable-line
+         
         case "pnpm:store":
-        // eslint-disable-line
+         
         case "pnpm:lockfile":
           otherPushStream.next(log3);
           break;
