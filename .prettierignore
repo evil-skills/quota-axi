@@ -1,2 +1,5 @@
 CHANGELOG.md
 .no-mistakes/evidence/
+# Local-only Claude Code settings (gitignored); keep prettier in sync so local
+# `format:check` matches a clean CI checkout.
+.claude/settings.local.json

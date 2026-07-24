@@ -15,7 +15,7 @@ Quota CLI for agents - designed with [AXI](https://axi.md) (Agent eXperience Int
 Agents need quota state before they choose where work can safely run.
 Vendor dashboards are not shaped for shell automation, and local CLIs expose different windows, resets, and auth sources.
 
-quota-axi reports local Claude, Codex, Cursor, GitHub Copilot, Grok, and Kimi quota windows in one [AXI](https://axi.md)-shaped call.
+quota-axi reports local Claude, Codex, Cursor, GitHub Copilot, Grok, Kimi, and GLM (Z.AI) quota windows in one [AXI](https://axi.md)-shaped call.
 It is data only: it never routes, recommends, proxies, intercepts, logs in, imports browser cookies, or mutates provider state.
 
 - **Official sources** - quota-axi reads local provider auth sources and calls the first-party quota, usage, billing, or entitlement endpoints used by the local agents, with a read-only Codex app-server probe as fallback.
@@ -35,14 +35,15 @@ $ npx -y quota-axi
 bin: ~/.npm/_npx/.../quota-axi
 description: Report local agent-provider quota windows for routing-aware agents
 generatedAt: "2026-03-15T16:42:00.000Z"
-providers[6]{provider,plan,source,status,refreshedAt}:
+providers[7]{provider,plan,source,status,refreshedAt}:
   claude,pro,oauth,fresh,"2026-03-15T16:41:55.000Z"
   codex,plus,cli-rpc,fresh,"2026-03-15T16:41:58.000Z"
   cursor,pro,api,fresh,"2026-03-15T16:41:59.000Z"
   copilot,individual,api,fresh,"2026-03-15T16:42:00.000Z"
   grok,unknown,web,fresh,"2026-03-15T16:42:00.000Z"
   kimi,unknown,api,fresh,"2026-03-15T16:42:00.000Z"
-windows[15]{provider,id,label,percentRemaining,resetsAt,state}:
+  glm,max,api,fresh,"2026-03-15T16:42:00.000Z"
+windows[17]{provider,id,label,percentRemaining,resetsAt,state}:
   claude,five_hour,session,82,"2026-03-15T21:15:00.000Z",fresh
   claude,seven_day,week,64,"2026-03-19T15:00:00.000Z",fresh
   claude,seven_day_opus,opus week,93,"2026-03-20T09:30:00.000Z",fresh
@@ -58,6 +59,8 @@ windows[15]{provider,id,label,percentRemaining,resetsAt,state}:
   grok,credits,credits,67,"2026-04-01T00:00:00.000Z",fresh
   kimi,weekly,week,74,"2026-03-19T09:00:00.000Z",fresh
   kimi,five_hour,session,88,"2026-03-15T21:42:00.000Z",fresh
+  glm,five_hour,session,95,"2026-03-15T21:42:00.000Z",fresh
+  glm,monthly,month,97,"2026-04-01T00:00:00.000Z",fresh
 help[3]:
   Run `quota-axi --provider claude --json` for JSON output
   Run `quota-axi --full` to include account and source-attempt details
@@ -110,7 +113,7 @@ $ quota-axi --provider claude --json
 $ quota-axi auth
 bin: ~/.npm/_npx/.../quota-axi
 description: Inspect local quota auth sources without printing secret values
-auth[9]{provider,source,path,status,error}:
+auth[10]{provider,source,path,status,error}:
   claude,oauth-file,~/.claude/.credentials.json,available,none
   claude,keychain,none,skipped,keychain_prompt_required
   codex,auth-json,~/.codex/auth.json,available,none
@@ -120,6 +123,7 @@ auth[9]{provider,source,path,status,error}:
   grok,auth-json,~/.grok/auth.json,available,none
   kimi,pi:kimi-coding,none,available,none
   kimi,kimi-code-cli,none,available,none
+  glm,settings-json,~/.glm/settings.json,available,none
 help[1]:
   Run `quota-axi --allow-keychain-prompt auth` to permit macOS Keychain access
 ```
@@ -209,14 +213,14 @@ It is generated from `src/skill.ts`; update it with `pnpm run build:skill` and v
 
 ### Flags
 
-| Flag                                               | Description                                            |
-| -------------------------------------------------- | ------------------------------------------------------ |
-| `--provider claude,codex,cursor,copilot,grok,kimi` | Scope providers                                        |
-| `--json`                                           | Emit normalized JSON instead of TOON for quota or auth |
-| `--full`                                           | Include quota account identity and source attempts     |
-| `--allow-keychain-prompt`                          | Permit macOS Claude Keychain access that could prompt  |
-| `-h`, `--help`                                     | Print terse [AXI](https://axi.md) help                 |
-| `-v`, `-V`, `--version`                            | Print version                                          |
+| Flag                                                   | Description                                            |
+| ------------------------------------------------------ | ------------------------------------------------------ |
+| `--provider claude,codex,cursor,copilot,grok,kimi,glm` | Scope providers                                        |
+| `--json`                                               | Emit normalized JSON instead of TOON for quota or auth |
+| `--full`                                               | Include quota account identity and source attempts     |
+| `--allow-keychain-prompt`                              | Permit macOS Claude Keychain access that could prompt  |
+| `-h`, `--help`                                         | Print terse [AXI](https://axi.md) help                 |
+| `-v`, `-V`, `--version`                                | Print version                                          |
 
 ## Output Model
 
@@ -281,6 +285,7 @@ Source attempts can include `credentialPresent` when a non-secret probe confirms
 | Grok                   | Reports the shared `credits` window, optional product-scoped `product:<slug>` windows, the current-period reset, and optional prepaid credit balance from the consumer Usage-page operation.                                                                                                                                                                                                                                                                                                                                                                           |
 | Grok proto3 zero       | For the exact consumer operation only, an omitted usage float is the official proto3 zero when a valid weekly or monthly current period proves the config is present; quota-axi reports `0` used and `100` remaining rather than deriving usage from money.                                                                                                                                                                                                                                                                                                            |
 | Kimi                   | Reports the principal `weekly` subscription window plus every valid self-described limit in wire order. Only a limit whose normalized duration is exactly 18,000 seconds is identified as `five_hour`; future limits remain `limit:<index>` unknown windows.                                                                                                                                                                                                                                                                                                           |
+| GLM (Z.AI)             | Reports the Z.AI Coding Plan quota from the first-party monitor endpoint: the `TOKENS_LIMIT` 5-hour token window as `five_hour` and the `TIME_LIMIT` monthly MCP-tool window as `monthly`, plus the plan tier as `plan`. The endpoint's `percentage` is percent-used, so `percentRemaining` is its complement. Unfamiliar limit types pass through as honest `unknown` windows.                                                                                                                                                                                        |
 
 ### `auth --json` shape
 
@@ -292,10 +297,10 @@ Source attempts can include `credentialPresent` when a non-secret probe confirms
 
 Auth source entries can include `credentialPresent` when a non-secret probe confirms a credential item exists.
 
-| Name                 | Values                                                                                                                          |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Auth source statuses | `available`, `missing`, `invalid`, `expired`, or `skipped`                                                                      |
-| Auth source names    | `oauth-file`, `keychain`, `auth-json`, `auth-env`, `apps-json`, `state-vscdb`, `cli-rpc`, `pi:kimi-coding`, and `kimi-code-cli` |
+| Name                 | Values                                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Auth source statuses | `available`, `missing`, `invalid`, `expired`, or `skipped`                                                                                       |
+| Auth source names    | `oauth-file`, `keychain`, `auth-json`, `auth-env`, `apps-json`, `state-vscdb`, `cli-rpc`, `settings-json`, `pi:kimi-coding`, and `kimi-code-cli` |
 
 ## Security Posture
 
@@ -309,6 +314,7 @@ Auth source entries can include `credentialPresent` when a non-secret probe conf
 | GitHub Copilot | `$GITHUB_COPILOT_APPS_JSON` when set or the local Copilot apps auth file                                                                                                                                                                                                      |
 | Grok           | `$GROK_AUTH_JSON`, inline `$GROK_AUTH`, `$GROK_AUTH_PATH`, or `$GROK_HOME/auth.json` / `~/.grok/auth.json`                                                                                                                                                                    |
 | Kimi           | Pi's `$PI_CODING_AGENT_DIR/auth.json` (default `~/.pi/agent/auth.json`) for a literal `kimi-coding` API key first, then a fresh official Kimi Code CLI access token from `$KIMI_CODE_HOME/credentials/kimi-code.json` (default `$HOME/.kimi-code/credentials/kimi-code.json`) |
+| GLM (Z.AI)     | `$FM_GLM_CLAUDE_CONFIG_DIR`, then `$CLAUDE_CONFIG_DIR`, then `~/.glm/settings.json` `env.ANTHROPIC_AUTH_TOKEN` (a long-lived Z.AI API key, with `env.ANTHROPIC_BASE_URL`); the key is sent only to the Z.AI monitor host derived from that base URL                           |
 
 ### Provider notes
 
@@ -349,6 +355,14 @@ Auth source entries can include `credentialPresent` when a non-secret probe conf
 - It sends one redirect-disabled `GET` to the fixed `https://api.kimi.com/coding/v1/usages` endpoint with a 15 second total deadline and a 262,144-byte decoded-body cap.
 - It never uses `refresh_token`, accepts a custom Kimi origin, launches Pi or Kimi, makes a model request, refreshes or writes credentials, creates a device ID, imports cookies, sends device identity, retains raw responses, or exposes account, plan, token, or fingerprint data.
 - Definitive credential absence or rejection retires Kimi cache data. Transient fallback drops reset-expired windows and applies five-hour or seven-day age bounds to windows without resets.
+
+**GLM (Z.AI)**
+
+- `glm` is the Claude Code harness pointed at the Z.AI (Zhipu) GLM Coding Plan subscription under a redirected config dir. quota-axi resolves it the way the glm harness is dispatched: `$FM_GLM_CLAUDE_CONFIG_DIR`, then `$CLAUDE_CONFIG_DIR`, then the default `~/.glm`, and reads `$<config dir>/settings.json`.
+- Z.AI has no OAuth. Claude Code stores a long-lived Z.AI API key as `ANTHROPIC_AUTH_TOKEN` (with `ANTHROPIC_BASE_URL`, default `https://api.z.ai/api/anthropic`) inside that `settings.json` `env` object, and quota-axi reads that key as the credential. It is never read from ambient process environment, so an unrelated token cannot be forwarded.
+- It sends one read-only `GET` to Z.AI's first-party monitor endpoint, `<base origin>/api/monitor/usage/quota/limit`, with the API key raw (no `Bearer` prefix, unlike Z.AI's documented model API) and `Accept-Language: en-US,en`, and a 15 second timeout.
+- The response `data.limits` is normalized by `type`: `TOKENS_LIMIT` becomes the `five_hour` session window (per Z.AI's own plugin, which labels it "Token usage(5 Hour)"), `TIME_LIMIT` becomes the `monthly` MCP-tool window, and any other type passes through as an honest `unknown` window. The endpoint `percentage` is percent-used; `percentRemaining` is its complement. The `data.level` Coding Plan tier is surfaced as `plan`.
+- It does not send the key anywhere except the single Z.AI monitor host, import cookies, launch the Claude/glm CLI, refresh or write credentials, make a model request, perform OAuth, or retain raw response bodies. The Z.AI monitor endpoint is first-party but not part of Z.AI's versioned public API reference, so its shape could change without the usual versioning notice.
 
 ### Safety guarantees
 
